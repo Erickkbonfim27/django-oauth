@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,17 +9,31 @@
     <link rel="stylesheet" href="{% static 'members.css' %}">
     <title>Tech | Membros</title>
 </head>
+
 <body class="container">
     <header>
         <img src="{% static 'assets/member.jpeg' %}" alt="imagem com varias pessoas felizes" class="logo">
     </header>
     <main>
-        <h1> Area de Membros </h1>
-        <p>Uma area de membso online e exclusivo para pessoas registradas!</p>
-        <div class="logout-btn-container">
-            <a href="http://localhost:8000/accounts/logout/" class="logout-btn">Logout</a>
+        <h1>Area de Membros</h1>
+        <div class="profile-card">
+            <img src="{{ user.avatar_url }}" alt="Avatar de {{ user.name }}" class="avatar">
+            <h2>{{ user.name }}</h2>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-value">{{ user.followers }}</span>
+                    <span class="stat-label">Seguidores</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-value">{{ user.following }}</span>
+                    <span class="stat-label">Seguindo</span>
+                </div>
+            </div>
+            <a href="{% url 'account_logout' %}" class="logout-btn">Logout</a>
         </div>
     </main>
-    
+
 </body>
+
 </html>
